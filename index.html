@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi & Kuis Hikmah Interaktif</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Font "Nunito" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Nunito */
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        /* Style kustom untuk tombol opsi kuis */
+        .option-btn {
+            transition: all 0.3s ease;
+            border-color: #cbd5e1; /* Tailwind gray-300 */
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #f1f5f9; /* Tailwind slate-100 */
+            transform: translateY(-2px);
+        }
+        .option-btn:disabled {
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        /* Style untuk jawaban benar */
+        .option-btn.correct {
+            background-color: #dcfce7; /* Tailwind green-100 */
+            border-color: #22c55e; /* Tailwind green-500 */
+            color: #15803d; /* Tailwind green-800 */
+            font-weight: 600;
+        }
+        /* Style untuk jawaban salah */
+        .option-btn.incorrect {
+            background-color: #fee2e2; /* Tailwind red-100 */
+            border-color: #ef4444; /* Tailwind red-500 */
+            color: #991b1b; /* Tailwind red-800 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-sky-50 text-gray-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Judul Utama -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-sky-700">Materi Interaktif: Hikmah</h1>
+            <p class="text-lg text-sky-600 mt-2">Pelajari dan Uji Pemahaman Anda</p>
+        </header>
+
+        <!-- Konten Materi -->
+        <main id="materi-container" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-3xl font-semibold text-gray-900 mb-6 border-b-2 border-sky-200 pb-2">Apa itu Hikmah?</h2>
+            
+            <p class="text-lg leading-relaxed mb-4">
+                <strong>Hikmah</strong> (kebijaksanaan) adalah kemampuan untuk menggunakan pengetahuan, pengalaman, dan pemahaman secara mendalam untuk membuat keputusan yang baik dan adil. Ini bukan hanya tentang "tahu", tapi tentang "memahami" dan "menerapkan" dalam kehidupan nyata.
+            </p>
+            <p class="text-lg leading-relaxed mb-6">
+                Dalam banyak ajaran, hikmah dianggap sebagai salah satu karunia tertinggi, membimbing seseorang untuk hidup dengan benar, adil, dan penuh kasih.
+            </p>
+
+            <!-- Bagian-bagian Hikmah -->
+            <div class="space-y-6">
+                <!-- 1. Kejujuran -->
+                <div class="p-4 bg-sky-100 rounded-lg border border-sky-200">
+                    <h3 class="text-2xl font-semibold text-sky-800 mb-2">1. Kejujuran (As-Shidq)</h3>
+                    <p class="text-md leading-relaxed">
+                        Kejujuran adalah pondasi dari semua interaksi manusia. Bersikap jujur berarti mengatakan kebenaran dan bertindak sesuai dengan kebenaran tersebut, bahkan ketika itu sulit. Kejujuran membangun kepercayaan.
+                    </p>
+                </div>
+
+                <!-- 2. Kesabaran -->
+                <div class="p-4 bg-teal-100 rounded-lg border border-teal-200">
+                    <h3 class="text-2xl font-semibold text-teal-800 mb-2">2. Kesabaran (Ash-Shabr)</h3>
+                    <p class="text-md leading-relaxed">
+                        Kesabaran adalah kemampuan untuk menahan diri dari keluh kesah dan amarah saat menghadapi kesulitan atau cobaan. Ini adalah tentang ketekunan dan kepercayaan bahwa setiap hal membutuhkan proses.
+                    </p>
+                </div>
+
+                <!-- 3. Syukur -->
+                <div class="p-4 bg-amber-100 rounded-lg border border-amber-200">
+                    <h3 class="text-2xl font-semibold text-amber-800 mb-2">3. Syukur (Syukr)</h3>
+                    <p class="text-md leading-relaxed">
+                        Syukur adalah sikap menghargai dan mengakui setiap nikmat dan kebaikan yang diterima, sekecil apapun itu. Bersyukur membuat hati menjadi lapang dan menarik lebih banyak kebaikan.
+                    </p>
+                </div>
+
+                <!-- 4. Keadilan -->
+                <div class="p-4 bg-violet-100 rounded-lg border border-violet-200">
+                    <h3 class="text-2xl font-semibold text-violet-800 mb-2">4. Keadilan (Al-'Adl)</h3>
+                    <p class="text-md leading-relaxed">
+                        Keadilan berarti menempatkan sesuatu pada tempatnya dan memberikan hak kepada yang berhak menerimanya. Bersikap adil adalah inti dari harmoni sosial dan kedamaian.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Kuis Interaktif -->
+        <section id="kuis-container" class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-semibold text-gray-900 mb-6 text-center">Kuis Interaktif</h2>
+            
+            <!-- Tombol Mulai KUIS -->
+            <div id="start-quiz-area" class="text-center">
+                <p class="text-lg text-gray-700 mb-4">Kuis ini berisi 20 soal dan akan berjalan dalam mode layar penuh untuk membantu Anda fokus.</p>
+                <p class="text-sm text-red-600 mb-6">PENTING: Keluar dari mode layar penuh akan menghentikan kuis.</p>
+                <button id="start-quiz-btn" class="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto text-lg">
+                    Mulai Kuis
+                </button>
+            </div>
+
+            <!-- Peringatan Fullscreen -->
+            <div id="fullscreen-warning" class="hidden text-center p-8">
+                <p class="text-2xl font-bold text-red-600 mb-4">Kuis Dihentikan</p>
+                <p class="text-lg text-gray-700">Anda telah keluar dari mode layar penuh.</p>
+                <p class="text-lg text-gray-700 mt-2">Untuk mencoba lagi, silakan muat ulang halaman dan tetap berada di mode layar penuh selama kuis berlangsung.</p>
+            </div>
+
+            <!-- Konten Kuis (Awalnya Tersembunyi) -->
+            <div id="quiz-content" class="hidden">
+                <div id="question-area" class="mb-6">
+                    <p class="text-gray-600 text-sm mb-2 text-center" id="question-counter">Soal 1 dari 20</p>
+                    <p id="question-text" class="text-xl font-medium text-center mb-6">Pertanyaan akan muncul di sini...</p>
+                    <div id="options-container" class="space-y-3">
+                        <!-- Opsi (5) akan di-generate oleh JavaScript -->
+                    </div>
+                </div>
+                <div id="navigation-area" class="text-center mt-8">
+                    <button id="next-btn" class_="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto hidden">
+                        Selanjutnya
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Hasil (Awalnya Tersembunyi) -->
+            <div id="results-area" class="hidden text-center">
+                <h3 class="text-2xl font-bold mb-4">Kuis Selesai!</h3>
+                <p id="score-text" class="text-3xl font-bold text-sky-600 mb-6">Skor Anda: 0 / 20</p>
+                <p id="result-message" class="text-lg mb-6"></p>
+                <button id="restart-btn" class="bg-teal-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-700 transition-colors w-full md:w-auto">
+                    Ulangi Kuis
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Database Pertanyaan Kuis (20 Soal, 5 Opsi) ---
+            const quizQuestions = [
+                // Hikmah (Umum)
+                {
+                    question: "Manakah deskripsi yang paling tepat menjelaskan arti 'Hikmah'?",
+                    options: [
+                        "Kecerdasan untuk menghafal banyak informasi",
+                        "Kemampuan memprediksi masa depan",
+                        "Kemampuan menggunakan pengetahuan dan pengalaman untuk mengambil keputusan yang baik dan adil",
+                        "Kekuatan fisik untuk mengatasi masalah",
+                        "Kecepatan dalam berhitung"
+                    ],
+                    correctAnswer: "Kemampuan menggunakan pengetahuan dan pengalaman untuk mengambil keputusan yang baik dan adil"
+                },
+                {
+                    question: "Seseorang yang memiliki hikmah, dalam menghadapi masalah yang rumit, cenderung akan...",
+                    options: [
+                        "Bertindak gegabah dan cepat",
+                        "Menghindari masalah tersebut",
+                        "Menyalahkan orang lain",
+                        "Tenang, menganalisis situasi, dan mencari solusi terbaik",
+                        "Meminta orang lain menyelesaikan"
+                    ],
+                    correctAnswer: "Tenang, menganalisis situasi, dan mencari solusi terbaik"
+                },
+                {
+                    question: "Mengapa hikmah dianggap sebagai karunia tertinggi dalam banyak ajaran?",
+                    options: [
+                        "Karena membuat seseorang kaya raya",
+                        "Karena membimbing seseorang untuk hidup dengan benar, adil, dan damai",
+                        "Karena membuat seseorang terkenal",
+                        "Karena menjamin seseorang tidak akan pernah gagal",
+                        "Karena memberikan kekuasaan mutlak"
+                    ],
+                    correctAnswer: "Karena membimbing seseorang untuk hidup dengan benar, adil, dan damai"
+                },
+                // Kejujuran (As-Shidq)
+                {
+                    question: "Budi menemukan dompet di jalan. Dia sangat ingin membeli mainan baru, tapi di dalam dompet ada KTP pemiliknya. Tindakan yang mencerminkan 'Kejujuran (As-Shidq)' adalah...",
+                    options: [
+                        "Mengambil uangnya dan membuang dompetnya",
+                        "Menggunakan sebagian uang lalu sisanya disumbangkan",
+                        "Mencari alamat di KTP dan berusaha mengembalikan dompet secara utuh",
+                        "Memberikan dompet ke teman untuk dibagi bersama",
+                        "Menyimpan dompet dan menunggu jika ada yang mencari"
+                    ],
+                    correctAnswer: "Mencari alamat di KTP dan berusaha mengembalikan dompet secara utuh"
+                },
+                {
+                    question: "Apa pondasi utama yang dibangun oleh sikap jujur dalam interaksi manusia?",
+                    options: ["Kekayaan", "Ketakutan", "Kecurigaan", "Kepercayaan", "Persaingan"],
+                    correctAnswer: "Kepercayaan"
+                },
+                {
+                    question: "Seseorang memecahkan vas mahal milik ibunya saat ibunya tidak ada. Sikap jujur yang paling sulit namun paling benar adalah...",
+                    options: [
+                        "Menyalahkan adiknya",
+                        "Berpura-pura tidak tahu apa-apa",
+                        "Mengakui kesalahannya kepada ibunya dan siap menerima konsekuensi",
+                        "Mengganti dengan vas murah tanpa memberitahu",
+                        "Menyembunyikan pecahan vas"
+                    ],
+                    correctAnswer: "Mengakui kesalahannya kepada ibunya dan siap menerima konsekuensi"
+                },
+                {
+                    question: "Lawan dari sifat jujur (As-Shidq) adalah...",
+                    options: ["Dusta (Al-Kadzib)", "Sabar", "Syukur", "Adil", "Hikmah"],
+                    correctAnswer: "Dusta (Al-Kadzib)"
+                },
+                // Kesabaran (Ash-Shabr)
+                {
+                    question: "Kemampuan untuk menahan diri dari keluh kesah dan amarah saat menghadapi musibah disebut...",
+                    options: ["Syukur", "Kejujuran", "Kesabaran (Ash-Shabr)", "Keadilan", "Kedermawanan"],
+                    correctAnswer: "Kesabaran (Ash-Shabr)"
+                },
+                {
+                    question: "Tim basket Ali kalah di final setelah berlatih keras. Sikap yang menunjukkan kesabaran adalah...",
+                    options: [
+                        "Menyalahkan wasit dan lawan",
+                        "Merusak fasilitas ruang ganti",
+                        "Menerima kekalahan, memberi selamat pada pemenang, dan bertekad berlatih lebih giat",
+                        "Berhenti bermain basket selamanya",
+                        "Mencari-cari kesalahan teman setimnya"
+                    ],
+                    correctAnswer: "Menerima kekalahan, memberi selamat pada pemenang, dan bertekad berlatih lebih giat"
+                },
+                {
+                    question: "Kesabaran dalam proses belajar berarti...",
+                    options: [
+                        "Menyerah ketika menemukan materi sulit",
+                        "Mencontek agar cepat selesai",
+                        "Belajar hanya sehari sebelum ujian",
+                        "Tekun mengulangi materi yang sulit dipahami meskipun butuh waktu lama",
+                        "Meminta orang lain mengerjakan tugas"
+                    ],
+                    correctAnswer: "Tekun mengulangi materi yang sulit dipahami meskipun butuh waktu lama"
+                },
+                 {
+                    question: "Manakah yang *bukan* merupakan wujud kesabaran?",
+                    options: [
+                        "Sabar dalam menjalankan perintah",
+                        "Sabar dalam menjauhi larangan",
+                        "Sabar dalam menghadapi musibah",
+                        "Sabar dalam menunggu sesuatu yang tidak pasti tanpa usaha",
+                        "Sabar dalam berinteraksi dengan orang lain"
+                    ],
+                    correctAnswer: "Sabar dalam menunggu sesuatu yang tidak pasti tanpa usaha"
+                },
+                // Syukur (Syukr)
+                {
+                    question: "Sikap menghargai dan mengakui setiap nikmat dan kebaikan yang diterima, sekecil apapun itu, disebut...",
+                    options: ["Keadilan", "Kejujuran", "Kesabaran", "Syukur (Syukr)", "Kekuatan"],
+                    correctAnswer: "Syukur (Syukr)"
+                },
+                {
+                    question: "Rina mendapat nilai 80 di ujian matematika, sementara temannya mendapat 95. Sikap syukur Rina adalah...",
+                    options: [
+                        "Marah karena nilainya lebih kecil",
+                        "Menuduh temannya curang",
+                        "Bersyukur atas nilai 80 hasil usahanya dan bertekad belajar lebih baik",
+                        "Meminta ibunya memprotes guru",
+                        "Merasa bodoh dan putus asa"
+                    ],
+                    correctAnswer: "Bersyukur atas nilai 80 hasil usahanya dan bertekad belajar lebih baik"
+                },
+                {
+                    question: "Cara paling sederhana untuk menerapkan syukur setiap hari adalah...",
+                    options: [
+                        "Menunggu mendapat hadiah besar",
+                        "Membandingkan diri dengan orang yang lebih kaya",
+                        "Mengeluh tentang apa yang tidak dimiliki",
+                        "Menghargai hal kecil seperti makanan, kesehatan, dan teman",
+                        "Hanya berterima kasih jika diberi uang"
+                    ],
+                    correctAnswer: "Menghargai hal kecil seperti makanan, kesehatan, dan teman"
+                },
+                {
+                    question: "Apa dampak positif dari membiasakan diri bersyukur?",
+                    options: [
+                        "Membuat hati menjadi sombong",
+                        "Membuat orang lain iri",
+                        "Membuat hati menjadi lebih lapang, tenang, dan menarik kebaikan lain",
+                        "Membuat seseorang malas berusaha",
+                        "Menjamin kesuksesan instan"
+                    ],
+                    correctAnswer: "Membuat hati menjadi lebih lapang, tenang, dan menarik kebaikan lain"
+                },
+                // Keadilan (Al-'Adl)
+                {
+                    question: "Menempatkan sesuatu pada tempatnya dan memberikan hak kepada yang berhak menerimanya adalah inti dari...",
+                    options: ["Kesabaran", "Syukur", "Kejujuran", "Hikmah", "Keadilan (Al-'Adl)"],
+                    correctAnswer: "Keadilan (Al-'Adl)"
+                },
+                {
+                    question: "Seorang guru memberikan nilai A kepada siswa yang rajin dan hasil ujiannya bagus, dan nilai C kepada siswa yang malas dan hasil ujiannya buruk. Tindakan guru ini mencerminkan...",
+                    options: ["Kekejaman", "Ketidakpedulian", "Keadilan", "Pilih kasih", "Kesombongan"],
+                    correctAnswer: "Keadilan"
+                },
+                {
+                    question: "Ibu membagi kue kepada dua anaknya. Anak pertama yang lebih tua mendapat potongan lebih besar karena kebutuhannya lebih banyak. Apakah ini adil?",
+                    options: [
+                        "Tidak, adil harus sama rata",
+                        "Ya, adil berarti proporsional sesuai kebutuhan atau haknya",
+                        "Tidak, yang lebih muda harus dapat lebih banyak",
+                        "Hanya adil jika kedua anak setuju",
+                        "Tidak bisa dinilai"
+                    ],
+                    correctAnswer: "Ya, adil berarti proporsional sesuai kebutuhan atau haknya"
+                },
+                {
+                    question: "Lawan dari sifat adil adalah...",
+                    options: ["Sabar", "Jujur", "Zalim (tidak adil/menindas)", "Syukur", "Pemaaf"],
+                    correctAnswer: "Zalim (tidak adil/menindas)"
+                },
+                {
+                    question: "Mengapa keadilan sangat penting dalam harmoni sosial?",
+                    options: [
+                        "Karena membuat semua orang kaya",
+                        "Karena mencegah konflik, membangun kepercayaan, dan memastikan hak setiap orang terpenuhi",
+                        "Karena membuat semua orang sama persis",
+                        "Karena menghukum semua orang yang salah",
+                        "Karena menjamin tidak ada kemiskinan"
+                    ],
+                    correctAnswer: "Karena mencegah konflik, membangun kepercayaan, dan memastikan hak setiap orang terpenuhi"
+                }
+            ];
+
+            // --- Elemen DOM ---
+            const kuisContainer = document.getElementById('kuis-container');
+            const startQuizArea = document.getElementById('start-quiz-area');
+            const startQuizBtn = document.getElementById('start-quiz-btn');
+            const fullscreenWarning = document.getElementById('fullscreen-warning');
+            const quizContent = document.getElementById('quiz-content');
+
+            const questionArea = document.getElementById('question-area');
+            const questionCounter = document.getElementById('question-counter');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const nextBtn = document.getElementById('next-btn');
+
+            const resultsArea = document.getElementById('results-area');
+            const scoreText = document.getElementById('score-text');
+            const resultMessage = document.getElementById('result-message');
+            const restartBtn = document.getElementById('restart-btn');
+
+            // --- Variabel Status Kuis ---
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let answered = false;
+
+            // --- Fungsi Fullscreen ---
+            function openFullscreen() {
+                const elem = document.documentElement; // Buka fullscreen untuk seluruh halaman
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().then(() => {
+                        // Berhasil masuk fullscreen, baru mulai kuis
+                        startQuiz();
+                    }).catch((err) => {
+                        // Gagal masuk fullscreen (misal diblokir browser)
+                        alert(`Tidak dapat masuk mode layar penuh. Izin diperlukan. Error: ${err.message}`);
+                    });
+                } else if (elem.webkitRequestFullscreen) { /* Safari */
+                    elem.webkitRequestFullscreen().then(startQuiz).catch(err => alert(`Error: ${err.message}`));
+                } else if (elem.msRequestFullscreen) { /* IE11 */
+                    elem.msRequestFullscreen();
+                    startQuiz(); // IE11 tidak return promise
+                }
+            }
+
+            function exitFullscreen() {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+            }
+
+            // --- Listener Perubahan Fullscreen ---
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', handleFullscreenChange); // Safari
+            document.addEventListener('msfullscreenchange', handleFullscreenChange); // IE11
+
+            function handleFullscreenChange() {
+                // Jika elemen fullscreen tidak ada (berarti keluar) DAN kuis sedang berjalan
+                if (!document.fullscreenElement && !quizContent.classList.contains('hidden')) {
+                    stopQuizDueToExit();
+                }
+            }
+
+            function stopQuizDueToExit() {
+                quizContent.classList.add('hidden');
+                resultsArea.classList.add('hidden');
+                fullscreenWarning.classList.remove('hidden');
+                // Hentikan fungsi lain jika perlu
+            }
+
+            // --- Fungsi untuk Memulai Kuis ---
+            function startQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                answered = false;
+
+                startQuizArea.classList.add('hidden'); // Sembunyikan tombol mulai
+                fullscreenWarning.classList.add('hidden'); // Sembunyikan peringatan
+                resultsArea.classList.add('hidden'); // Sembunyikan hasil
+                quizContent.classList.remove('hidden'); // Tampilkan konten kuis
+
+                loadQuestion();
+            }
+
+            // --- Fungsi untuk Memuat Pertanyaan ---
+            function loadQuestion() {
+                answered = false; // Reset status jawaban
+                const currentQuestion = quizQuestions[currentQuestionIndex];
+                
+                questionCounter.textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+                questionText.textContent = currentQuestion.question;
+                optionsContainer.innerHTML = ""; // Kosongkan opsi sebelumnya
+
+                currentQuestion.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.classList.add('option-btn', 'block', 'w-full', 'text-left', 'p-4', 'mb-2', 'rounded-lg', 'border', 'focus:outline-none');
+                    button.addEventListener('click', () => selectAnswer(button, option));
+                    optionsContainer.appendChild(button);
+                });
+
+                nextBtn.classList.add('hidden'); // Sembunyikan tombol next sampai jawaban dipilih
+            }
+
+            // --- Fungsi saat Memilih Jawaban ---
+            function selectAnswer(selectedButton, selectedOption) {
+                if (answered) return; // Jika sudah dijawab, jangan lakukan apa-apa
+                answered = true;
+
+                const currentQuestion = quizQuestions[currentQuestionIndex];
+                const correct = selectedOption === currentQuestion.correctAnswer;
+
+                if (correct) {
+                    score++;
+                    selectedButton.classList.add('correct');
+                } else {
+                    selectedButton.classList.add('incorrect');
+                }
+
+                // Tunjukkan jawaban yang benar jika pengguna salah
+                Array.from(optionsContainer.children).forEach(button => {
+                    if (button.textContent === currentQuestion.correctAnswer) {
+                        button.classList.add('correct');
+                    }
+                    button.disabled = true; // Nonaktifkan semua tombol setelah menjawab
+                });
+
+                // Tampilkan tombol "Selanjutnya"
+                if (currentQuestionIndex < quizQuestions.length - 1) {
+                    nextBtn.textContent = "Selanjutnya";
+                } else {
+                    nextBtn.textContent = "Lihat Hasil";
+                }
+                nextBtn.classList.remove('hidden');
+            }
+
+            // --- Fungsi untuk Tombol "Selanjutnya" ---
+            function handleNextClick() {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            // --- Fungsi untuk Menampilkan Hasil ---
+            function showResults() {
+                quizContent.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                resultsArea.classList.remove('hidden');
+
+                // Keluar dari fullscreen saat hasil ditampilkan
+                exitFullscreen();
+
+                scoreText.textContent = `Skor Anda: ${score} / ${quizQuestions.length}`;
+
+                let message = "";
+                const percentage = (score / quizQuestions.length) * 100;
+
+                if (percentage === 100) {
+                    message = "Luar biasa! Pemahaman Anda tentang hikmah sangat mendalam!";
+                } else if (percentage >= 80) {
+                    message = "Kerja bagus! Pemahaman Anda sudah sangat baik.";
+                } else if (percentage >= 60) {
+                    message = "Cukup baik. Coba baca kembali materi untuk memantapkan pemahaman.";
+                } else {
+                    message = "Anda bisa coba lagi. Membaca materi lebih teliti akan membantu.";
+                }
+                resultMessage.textContent = message;
+            }
+
+            // --- Event Listeners ---
+            startQuizBtn.addEventListener('click', openFullscreen);
+            nextBtn.addEventListener('click', handleNextClick);
+            restartBtn.addEventListener('click', () => {
+                // Saat restart, sembunyikan hasil dan tampilkan tombol mulai lagi
+                resultsArea.classList.add('hidden');
+                startQuizArea.classList.remove('hidden');
+            });
+
+        });
+    </script>
+</body>
+</html>
+
