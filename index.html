@@ -384,6 +384,7 @@
             let userName = "";
             let userClass = "";
             let quizActive = false; // Status untuk anti-cheat
+            let fullscreenStable = false; // Flag untuk grace period
 
             // --- Fungsi Fullscreen ---
             function openFullscreen() {
@@ -433,6 +434,7 @@
             function stopQuizDueToExit() {
                 if (!quizActive) return; // Mencegah pemanggilan ganda
                 quizActive = false;
+                fullscreenStable = false; // Nonaktifkan flag
                 window.removeEventListener('resize', handleResizeCheck); // Hapus listener resize
                 
                 quizContent.classList.add('hidden');
@@ -448,7 +450,8 @@
             function handleResizeCheck() {
                 // Hanya picu jika kuis aktif (mencegah false positive saat
                 // fullscreenchange event yang juga memicu resize)
-                if (quizActive) {
+                // DAN hanya jika masa tenggang 1 detik sudah lewat
+                if (quizActive && fullscreenStable) {
                     stopQuizDueToResize();
                 }
             }
@@ -456,6 +459,7 @@
             function stopQuizDueToResize() {
                 if (!quizActive) return; // Mencegah pemanggilan ganda
                 quizActive = false;
+                fullscreenStable = false; // Nonaktifkan flag
                 window.removeEventListener('resize', handleResizeCheck);
                 
                 quizContent.classList.add('hidden');
@@ -476,6 +480,7 @@
                 score = 0;
                 answered = false;
                 quizActive = true; // Set kuis aktif
+                fullscreenStable = false; // Reset flag masa tenggang
 
                 userInfoForm.classList.add('hidden'); // Sembunyikan form
                 fullscreenWarning.classList.add('hidden'); // Sembunyikan peringatan
@@ -486,6 +491,11 @@
                 window.addEventListener('resize', handleResizeCheck);
 
                 loadQuestion();
+                
+                // Mulai masa tenggang 1 detik agar transisi fullscreen stabil
+                setTimeout(() => {
+                    fullscreenStable = true;
+                }, 1000); // 1 detik grace period
             }
 
             // --- Fungsi untuk Memuat Pertanyaan ---
@@ -651,3 +661,7 @@ Waktu: ${new Date().toLocaleString('id-ID')}
     </script>
 </body>
 </html>
+
+
+
+
