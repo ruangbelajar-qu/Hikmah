@@ -106,44 +106,56 @@
         <section id="kuis-container" class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
             <h2 class="text-3xl font-semibold text-gray-900 mb-6 text-center">Kuis Interaktif</h2>
             
-            <!-- Tombol Mulai KUIS -->
-            <div id="start-quiz-area" class="text-center">
-                <p class="text-lg text-gray-700 mb-4">Kuis ini berisi 20 soal dan akan berjalan dalam mode layar penuh untuk membantu Anda fokus.</p>
-                <p class="text-sm text-red-600 mb-6">PENTING: Keluar dari mode layar penuh akan menghentikan kuis.</p>
-                <button id="start-quiz-btn" class="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto text-lg">
+            <!-- Form Input Nama & Kelas -->
+            <form id="user-info-form" class="text-center">
+                <p class="text-lg text-gray-700 mb-4">Silakan isi data Anda sebelum memulai kuis.</p>
+                <div class="max-w-md mx-auto space-y-4 mb-6">
+                    <div>
+                        <label for="nama-input" class="block text-left text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="nama-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Masukkan nama Anda..." required>
+                    </div>
+                    <div>
+                        <label for="kelas-input" class="block text-left text-sm font-medium text-gray-700 mb-1">Kelas</label>
+                        <input type="text" id="kelas-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Misal: 10A" required>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-red-600 mb-6">PENTING: Kuis akan berjalan dalam mode layar penuh. Keluar dari layar penuh atau mengubah ukuran layar (split screen) akan menghentikan kuis.</p>
+                
+                <button type
+="submit" id="start-quiz-btn" class="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto text-lg">
                     Mulai Kuis
                 </button>
-            </div>
+                <p id="form-error" class="text-red-500 text-sm mt-2 hidden"></p>
+            </form>
 
-            <!-- Peringatan Fullscreen -->
+            <!-- Peringatan Fullscreen / Resize -->
             <div id="fullscreen-warning" class="hidden text-center p-8">
-                <p class="text-2xl font-bold text-red-600 mb-4">Kuis Dihentikan</p>
-                <p class="text-lg text-gray-700">Anda telah keluar dari mode layar penuh.</p>
-                <p class="text-lg text-gray-700 mt-2">Untuk mencoba lagi, silakan muat ulang halaman dan tetap berada di mode layar penuh selama kuis berlangsung.</p>
+                <!-- Konten peringatan di-generate oleh JS -->
             </div>
 
             <!-- Konten Kuis (Awalnya Tersembunyi) -->
             <div id="quiz-content" class="hidden">
                 <div id="question-area" class="mb-6">
-                    <p class="text-gray-600 text-sm mb-2 text-center" id="question-counter">Soal 1 dari 20</p>
-                    <p id="question-text" class="text-xl font-medium text-center mb-6">Pertanyaan akan muncul di sini...</p>
-                    <div id="options-container" class="space-y-3">
-                        <!-- Opsi (5) akan di-generate oleh JavaScript -->
-                    </div>
-                </div>
-                <div id="navigation-area" class="text-center mt-8">
-                    <button id="next-btn" class_="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto hidden">
-                        Selanjutnya
-                    </button>
-                </div>
-            </div>
 
             <!-- Area Hasil (Awalnya Tersembunyi) -->
             <div id="results-area" class="hidden text-center">
                 <h3 class="text-2xl font-bold mb-4">Kuis Selesai!</h3>
                 <p id="score-text" class="text-3xl font-bold text-sky-600 mb-6">Skor Anda: 0 / 20</p>
                 <p id="result-message" class="text-lg mb-6"></p>
-                <button id="restart-btn" class="bg-teal-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-700 transition-colors w-full md:w-auto">
+                
+                    <div id="options-container" class="space-y-3">
+                        <!-- Opsi (5) akan di-generate oleh JavaScript -->
+                    </div>
+                </div>
+                <div id="navigation-area" class="text-center mt-8">
+                    <button id="next-btn" class="bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors w-full md:w-auto hidden">
+                        Selanjutnya
+                    </button>
+                </div>
+            </div>
+                
+                <button id="restart-btn" class="bg-teal-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-700 transition-colors w-full md:w-auto mt-8">
                     Ulangi Kuis
                 </button>
             </div>
@@ -343,7 +355,11 @@
 
             // --- Elemen DOM ---
             const kuisContainer = document.getElementById('kuis-container');
-            const startQuizArea = document.getElementById('start-quiz-area');
+            const userInfoForm = document.getElementById('user-info-form');
+            const namaInput = document.getElementById('nama-input');
+            const kelasInput = document.getElementById('kelas-input');
+            const formError = document.getElementById('form-error');
+            
             const startQuizBtn = document.getElementById('start-quiz-btn');
             const fullscreenWarning = document.getElementById('fullscreen-warning');
             const quizContent = document.getElementById('quiz-content');
@@ -357,12 +373,17 @@
             const resultsArea = document.getElementById('results-area');
             const scoreText = document.getElementById('score-text');
             const resultMessage = document.getElementById('result-message');
+            const downloadBtn = document.getElementById('download-btn');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
             const restartBtn = document.getElementById('restart-btn');
 
             // --- Variabel Status Kuis ---
             let currentQuestionIndex = 0;
             let score = 0;
             let answered = false;
+            let userName = "";
+            let userClass = "";
+            let quizActive = false; // Status untuk anti-cheat
 
             // --- Fungsi Fullscreen ---
             function openFullscreen() {
@@ -373,10 +394,14 @@
                         startQuiz();
                     }).catch((err) => {
                         // Gagal masuk fullscreen (misal diblokir browser)
-                        alert(`Tidak dapat masuk mode layar penuh. Izin diperlukan. Error: ${err.message}`);
+                        formError.textContent = `Gagal masuk mode layar penuh. Izin diperlukan.`;
+                        formError.classList.remove('hidden');
                     });
                 } else if (elem.webkitRequestFullscreen) { /* Safari */
-                    elem.webkitRequestFullscreen().then(startQuiz).catch(err => alert(`Error: ${err.message}`));
+                    elem.webkitRequestFullscreen().then(startQuiz).catch(err => {
+                        formError.textContent = `Gagal masuk mode layar penuh. Izin diperlukan.`;
+                        formError.classList.remove('hidden');
+                    });
                 } else if (elem.msRequestFullscreen) { /* IE11 */
                     elem.msRequestFullscreen();
                     startQuiz(); // IE11 tidak return promise
@@ -400,28 +425,65 @@
 
             function handleFullscreenChange() {
                 // Jika elemen fullscreen tidak ada (berarti keluar) DAN kuis sedang berjalan
-                if (!document.fullscreenElement && !quizContent.classList.contains('hidden')) {
+                if (!document.fullscreenElement && quizActive) {
                     stopQuizDueToExit();
                 }
             }
 
             function stopQuizDueToExit() {
+                if (!quizActive) return; // Mencegah pemanggilan ganda
+                quizActive = false;
+                window.removeEventListener('resize', handleResizeCheck); // Hapus listener resize
+                
                 quizContent.classList.add('hidden');
                 resultsArea.classList.add('hidden');
                 fullscreenWarning.classList.remove('hidden');
-                // Hentikan fungsi lain jika perlu
+                fullscreenWarning.innerHTML = `
+                    <p class="text-2xl font-bold text-red-600 mb-4">Kuis Dihentikan</p>
+                    <p class="text-lg text-gray-700">Anda telah keluar dari mode layar penuh.</p>
+                    <p class="text-lg text-gray-700 mt-2">Untuk mencoba lagi, silakan muat ulang halaman.</p>`;
             }
+
+            // --- Fungsi baru untuk mendeteksi resize/split screen ---
+            function handleResizeCheck() {
+                // Hanya picu jika kuis aktif (mencegah false positive saat
+                // fullscreenchange event yang juga memicu resize)
+                if (quizActive) {
+                    stopQuizDueToResize();
+                }
+            }
+
+            function stopQuizDueToResize() {
+                if (!quizActive) return; // Mencegah pemanggilan ganda
+                quizActive = false;
+                window.removeEventListener('resize', handleResizeCheck);
+                
+                quizContent.classList.add('hidden');
+                resultsArea.classList.add('hidden');
+                fullscreenWarning.classList.remove('hidden');
+                fullscreenWarning.innerHTML = `
+                    <p class="text-2xl font-bold text-red-600 mb-4">Kuis Dihentikan</p>
+                    <p class="text-lg text-gray-700">Ukuran layar berubah (split screen terdeteksi).</p>
+                    <p class="text-lg text-gray-700 mt-2">Untuk mencoba lagi, silakan muat ulang halaman.</p>`;
+                
+                exitFullscreen(); // Paksa keluar fullscreen jika masih aktif
+            }
+
 
             // --- Fungsi untuk Memulai Kuis ---
             function startQuiz() {
                 currentQuestionIndex = 0;
                 score = 0;
                 answered = false;
+                quizActive = true; // Set kuis aktif
 
-                startQuizArea.classList.add('hidden'); // Sembunyikan tombol mulai
+                userInfoForm.classList.add('hidden'); // Sembunyikan form
                 fullscreenWarning.classList.add('hidden'); // Sembunyikan peringatan
                 resultsArea.classList.add('hidden'); // Sembunyikan hasil
                 quizContent.classList.remove('hidden'); // Tampilkan konten kuis
+                
+                // Tambahkan listener untuk deteksi resize/split screen
+                window.addEventListener('resize', handleResizeCheck);
 
                 loadQuestion();
             }
@@ -490,6 +552,9 @@
 
             // --- Fungsi untuk Menampilkan Hasil ---
             function showResults() {
+                quizActive = false; // Set kuis tidak aktif
+                window.removeEventListener('resize', handleResizeCheck); // Hapus listener resize
+
                 quizContent.classList.add('hidden');
                 nextBtn.classList.add('hidden');
                 resultsArea.classList.remove('hidden');
@@ -497,10 +562,11 @@
                 // Keluar dari fullscreen saat hasil ditampilkan
                 exitFullscreen();
 
-                scoreText.textContent = `Skor Anda: ${score} / ${quizQuestions.length}`;
+                const percentage = (score / quizQuestions.length) * 100;
+                scoreText.textContent = `Skor Anda: ${score} / ${quizQuestions.length} (${percentage.toFixed(0)}%)`;
 
                 let message = "";
-                const percentage = (score / quizQuestions.length) * 100;
+                // const percentage = (score / quizQuestions.length) * 100; // <-- INI BARIS YANG SAMA, SUDAH DIHAPUS
 
                 if (percentage === 100) {
                     message = "Luar biasa! Pemahaman Anda tentang hikmah sangat mendalam!";
@@ -512,19 +578,76 @@
                     message = "Anda bisa coba lagi. Membaca materi lebih teliti akan membantu.";
                 }
                 resultMessage.textContent = message;
+
+                // Siapkan teks hasil untuk di-download dan WA
+                const resultText = `
+Hasil Kuis Materi Hikmah
+-----------------------------
+Nama  : ${userName}
+Kelas : ${userClass}
+Skor  : ${score} dari ${quizQuestions.length} (${percentage.toFixed(0)}%)
+Pesan : ${message}
+-----------------------------
+Waktu: ${new Date().toLocaleString('id-ID')}
+                `.trim();
+
+                // Fungsi Tombol Download
+                downloadBtn.onclick = () => {
+                    downloadHasil(resultText, `hasil_kuis_${userName.replace(/ /g, '_')}.txt`);
+                };
+
+                // Fungsi Tombol WA
+                // Nomor 08... diganti jadi 628...
+                const waNumber = "6285888892326";
+                const waMessage = encodeURIComponent(resultText);
+                whatsappBtn.href = `https_//wa.me/${waNumber}?text=${waMessage}`;
             }
 
+            // --- Fungsi baru untuk Download Hasil ---
+            function downloadHasil(text, filename) {
+                const blob = new Blob([text], { type: 'text/plain' });
+                const anchor = document.createElement('a');
+                
+                anchor.download = filename;
+                anchor.href = URL.createObjectURL(blob);
+                
+                // Trik agar berfungsi di Firefox
+                document.body.appendChild(anchor);
+                anchor.click();
+                document.body.removeChild(anchor);
+                
+                URL.revokeObjectURL(anchor.href);
+            }
+
+
             // --- Event Listeners ---
-            startQuizBtn.addEventListener('click', openFullscreen);
+            userInfoForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                userName = namaInput.value.trim();
+                userClass = kelasInput.value.trim();
+
+                if (!userName || !userClass) {
+                    formError.textContent = 'Nama dan Kelas wajib diisi!';
+                    formError.classList.remove('hidden');
+                } else {
+                    formError.classList.add('hidden');
+                    openFullscreen(); // Panggil fullscreen
+                }
+            });
+
             nextBtn.addEventListener('click', handleNextClick);
+            
             restartBtn.addEventListener('click', () => {
-                // Saat restart, sembunyikan hasil dan tampilkan tombol mulai lagi
+                // Saat restart, sembunyikan hasil dan tampilkan form info lagi
                 resultsArea.classList.add('hidden');
-                startQuizArea.classList.remove('hidden');
+                userInfoForm.classList.remove('hidden');
+                
+                // Kosongkan input
+                namaInput.value = '';
+                kelasInput.value = '';
             });
 
         });
     </script>
 </body>
 </html>
-
